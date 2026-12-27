@@ -90,7 +90,7 @@ def robust_torch_load(path, device):
         class _DeviceUnpickler(pickle.Unpickler):
             def find_class(self, module, name):
                 if module == "torch.storage" and name == "_load_from_bytes":
-                    return lambda b: torch.load(io.BytesIO(b), map_location=device)
+                    return lambda b: torch.load(io.BytesIO(b), map_location=device, weights_only=False)
                 return super().find_class(module, name)
 
         with open(path, "rb") as f:
